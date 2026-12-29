@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:;base-uri 'none';form-action 'none'">
+<title>分镜试排台 · 手写分镜与改动对照</title>
+<style>
+*{box-sizing:border-box} :root{font:16px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;--ink:#162526;--sub:#526663;--paper:#f2f4ef;--accent:#145c4d;--rule:#dce2dd;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+body,h1,h2,p{margin:0}button,input,textarea{font:inherit;color:inherit}button,.import{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;background:#fff;border:1px solid #ccd7d1;padding:9px 15px;font-weight:600;font-size:14px;border-radius:9px;min-height:40px;white-space:nowrap}button:hover,.import:hover{background:#e8f3ec;border-color:#a0b9ad}button:focus-visible,input:focus-visible,textarea:focus-visible,.import:focus-within,summary:focus-visible{outline:3px solid #33b486;outline-offset:3px}
+button:disabled{opacity:.42;cursor:default}button.primary{background:#195e4d;color:white;border:1px solid #195e4d}button.primary:hover{background:#124b3d} .top,.row,.tools,.brand,.pair,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px}.wrap,main{width:min(1220px,94%);margin:auto}header{background:white;border-bottom:1px solid var(--rule)}.top{padding:17px 0;flex-wrap:wrap}.brand{gap:10px;font-weight:800;font-size:21px;letter-spacing:-.4px}.brand svg{width:36px;height:36px}.brand small{font-size:13px;color:var(--sub);font-weight:500;border-left:1px solid var(--rule);padding-left:12px;margin-left:4px;letter-spacing:.1px}.tools{gap:8px;flex-wrap:wrap;justify-content:flex-start}
+main{padding:28px 0 36px}.ruler{color:white;background:#142f2d;border-radius:20px;padding:24px 30px 26px;border:1px solid #183e35}
+.caption{font-size:14px;color:#b7d0c7;letter-spacing:.4px}h1{font-size:clamp(26px,3vw,37px);line-height:1.25;max-width:100%;word-break:break-all;font-weight:650;margin:3px 0 5px}
+.mono{font-family:Consolas,"Courier New",monospace}.time{font-size:clamp(28px,4vw,52px);font-weight:600;line-height:1.2;letter-spacing:-2px;color:#dafa86;text-align:right}.right{text-align:right}.ruler .row{flex-wrap:wrap}
+#strip{display:flex;gap:4px;margin-top:21px;overflow:auto;padding:3px 0}.segment{flex-basis:0;min-width:57px;border:0;padding:0 11px;min-height:62px;border-radius:7px;color:#113330;justify-content:space-between;background:#bde7d8;gap:6px}.segment:nth-child(3n+2){background:#dfedb1}.segment:nth-child(3n){background:#a9cade}.segment:hover{background:white}.segment.on{box-shadow:inset 0 0 0 3px #fff}.segment.changed{background:#ffbe8a}.segment em{font-style:normal;font-weight:500;font-size:13px}.ruler-foot{font-size:13px;color:#c1d5cc;align-items:start;margin-top:10px}.ruler-foot span:last-child{text-align:right}
+.grid{display:grid;grid-template-columns:minmax(0,0.93fr) minmax(0,1.22fr);gap:20px;margin-top:20px;align-items:start}section.panel{border:1px solid var(--rule);background:#fff;border-radius:17px;padding:22px;min-width:0}h2{font-size:19px;font-weight:700}.quiet{color:var(--sub);font-size:14px}.link{padding:2px 0;background:transparent;border:0;color:var(--accent);min-height:28px}.link:hover{text-decoration:underline;background:transparent}.buttons{display:flex;flex-wrap:wrap;gap:8px}.buttons button{font-size:14px;padding:5px 10px;min-height:34px}
+label.group{display:block;margin-top:16px;font-weight:600;font-size:14px}input:not([type=checkbox]),textarea{display:block;min-width:0;width:100%;padding:9px 11px;border:1px solid #cbd7d0;border-radius:9px;background:#fbfcfa;font-size:16px;font-weight:400;margin-top:6px}
+.inputs{display:grid;grid-template-columns:minmax(0,1fr) 105px;gap:14px} textarea{min-height:206px;line-height:1.75;resize:vertical}#format{margin-top:8px;font-size:13px} #plan{margin-top:14px;display:grid;gap:9px;max-height:544px;overflow:auto;padding-right:3px}article{border:1px solid var(--rule);border-left:4px solid #badfd1;border-radius:10px;padding:12px 14px;overflow-wrap:anywhere}article:nth-child(3n+2){border-left-color:#b9d67d}article:nth-child(3n){border-left-color:#98c2da}article.on{background:#f5faf5;border-color:#45876e}article.changed{border-left-color:#f49c55}
+.scene-top{font-size:14px;color:var(--sub);gap:6px;flex-wrap:wrap}.scene-top .shot{font-weight:800;font-size:16px;color:var(--accent)}.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.flag{background:#ffe3c5;color:#7a420f;padding:2px 7px;border-radius:6px;font-size:13px}.scene-title{font-weight:650;margin:5px 0 2px;font-size:16px}.move{color:#536866;font-size:14px} #diff{font-size:14px;color:#466559;line-height:1.6;margin:9px 0 0}.box{background:#f0f5ef;border-radius:10px;padding:11px 14px;font-size:14px;line-height:1.7;margin:13px 0 0;color:#3c6254}.problem{background:#ffefe5!important;color:#8e3b19!important}
+details{margin-top:17px;color:var(--sub);font-size:14px}summary{cursor:pointer;color:var(--accent);font-weight:600}details p{margin-top:7px}.import{position:relative;overflow:hidden}.import input#file{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;padding:0}.row.actions{flex-wrap:wrap;margin-top:16px}.foot{margin:20px 0 0;text-align:center;font-size:13px;color:#5e6f67}.hide{display:none!important}#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);max-width:92vw;width:max-content;border-radius:10px;background:#122e2a;color:#fff;padding:12px 17px;box-shadow:0 8px 24px #16252633;z-index:8}#toast:empty{display:none}
+@media(max-width:930px){.grid{grid-template-columns:1fr}.wrap,main{width:min(94%,780px)}.brand small{display:none}.ruler{padding:20px}#plan{max-height:none}.segment{min-width:58px}}
+@media(max-width:600px){.top{padding:11px 0;gap:10px}.brand{font-size:19px}.brand svg{width:30px;height:30px}.tools{gap:6px}.tools button,.tools .import{padding:7px 10px;font-size:14px;min-height:36px}.tools{width:100%}.tools>*{flex:1}.wrap,main{width:calc(100% - 26px)}main{padding:15px 0 25px} .ruler{border-radius:15px;padding:17px}.time{letter-spacing:-1px;font-size:30px}.caption{font-size:13px}h1{font-size:24px}.grid{gap:12px;margin-top:12px}section.panel{padding:16px;border-radius:14px}.ruler .row{gap:5px}.ruler #strip{margin-top:12px}.ruler .right{text-align:left}.ruler-foot{font-size:12px}.inputs{grid-template-columns:minmax(0,1fr) 82px;gap:10px}#plan{padding:0}.row{flex-wrap:wrap}h2{font-size:18px}.segment{min-height:50px;padding:0 8px}.segment em{font-size:12px}.buttons{gap:5px}.buttons button{padding:4px 7px}.actions .primary{flex:1}.scene-top{font-size:13px}article{padding:10px 11px}}
+</style></head>
+<body><header><div class="wrap top"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#163e35"/><path d="M7 13L32 8l1 6-25 5zM8 21h25v10H8z" fill="#dafa86"/><path d="M14 11l4 6m4-8 4 6M16 21v10m8-10v10" stroke="#163e35" stroke-width="2.5"/></svg>分镜试排台<small>离线版　24 帧 / 秒</small></div><div class="tools"><label class="import">导入分镜<input id="file" type="file" accept=".txt,.json" aria-label="导入分镜文件"></label><button id="save">保存草稿</button><button class="primary" id="csv">导出镜头表</button></div></div></header>
+<main><section class="ruler"><div class="row"><div><div class="caption">分镜时间线</div><h1 id="name"></h1><div class="caption" id="summary"></div></div><div class="right"><div id="time" class="mono time"></div><div class="caption" id="frames"></div></div></div><div id="strip" aria-label="各镜头时长"></div><div class="row ruler-foot"><span id="range"></span><span>点色块定位镜头</span></div></section>
+<div class="grid"><section class="panel"><div class="row"><h2>手写分镜</h2><div class="buttons"><button id="mini">12 秒茶器</button><button id="full">60 秒灯塔</button></div></div>
+<div class="inputs"><label class="group">项目名<input id="title" maxlength="56" value="一盏春茶"></label><label class="group">总秒数<input id="secs" type="number" min="2" max="180" step="1" value="12" inputmode="numeric"></label></div>
+<label class="group">每行一镜　画面 | 动作 | 运镜<textarea id="lines" spellcheck="false" placeholder="茶壶放在木桌上 | 茶水流入杯中 | 缓慢推近"></textarea></label>
+<p id="format" class="quiet">可在行末加 | seed=12 来指定单镜种子。空行会忽略。</p>
+<div id="advice" class="box" role="status"></div><div class="row actions"><button class="primary" id="copy">复制分镜文本</button><button id="txt">导出 TXT</button><button id="baseline" class="link">记为对照</button></div>
+<details><summary>怎么配合 ComfyUI 使用？</summary><p>先在这里排镜头，然后复制到已支持手写分镜的 T2Movie 工作流，选手写模式，填写相同的总秒数。主体、风格和主种子仍在原工作流设置。不同版本的节点格式可能不同。</p><p>可导入 TXT、本工具保存的草稿或含单个 T2MovieInput 的兼容手写工作流 JSON。只读取镜头文本和时长，不运行节点，不修改原文件。草稿只含项目名、秒数和分镜文字。</p><p>先点「记为对照」，再改一镜，即可核对文字和时长差异。新增、删减或移动镜头按序号比较。模型、画幅、主体、风格与种子等设置也可能影响重拍。此处不检查你的渲染缓存。</p></details>
+</section><section class="panel"><div class="row"><h2>镜头清单</h2><button id="filter" class="link" aria-pressed="false">只看改动</button></div><div id="diff" role="status"></div><div id="plan"></div></section></div>
+<p class="foot">仅在浏览器本地规划分镜，不联网、不生成视频。关闭前请保存草稿。</p><div role="status" id="toast"></div></main>
+<script>
+'use strict';
+const samples={
+mini:{title:'一盏春茶',seconds:12,script:[
+'青瓷壶靠在窗边，浅色木桌上落着竹叶的影子 | 晨光慢慢掠过壶盖 | 低机位缓慢推近',
+'壶嘴与白瓷杯在同一条线上 | 琥珀色的茶水落进杯底，水面荡开一圈涟漪 | 侧面微距固定机位',
+'桌上留着一壶一杯，远处窗框虚化 | 杯口的蒸汽飘进光里 | 稳稳向后拉开'].join('\n')},
+full:{title:'灯塔的最后一班夜岗',seconds:60,script:[
+'深蓝海面只露出一道防波堤 | 浪头从远处推向堤脚 | 水面低机位前移',
+'灯塔脚下的铁门沾满盐霜 | 黄铜门环随风轻晃 | 缓慢推近门环',
+'漆黑塔身内盘旋的旧铁梯 | 外面的光束扫过窄窗 | 沿扶手向上摇',
+'塔顶玻璃窗上一串水珠 | 最低的一颗水珠拖着细痕滑落 | 微距固定',
+'透明棱镜里映着倒立的海岸 | 灯罩缓慢旋转，倒影交替滑过 | 环绕棱镜小幅横移',
+'悬崖边的一片低矮灌木 | 枝叶在强风里齐齐弯向海面 | 从草丛间向外探',
+'晨雾里的白色灯塔渐渐清晰 | 光柱最后一次切开薄雾 | 高位固定拍摄',
+'窗边挂着一盏旧铜灯，背景是浅灰天际 | 玻璃罩内的灯丝暗下去 | 焦点由灯丝转向天空',
+'数只海鸟栖在浮标上 | 一只海鸟迎风飞起 | 慢慢向左跟随',
+'远海出现一条极细的橙色光带 | 云层裂开，日光落向水面 | 正对海平线固定拍摄',
+'塔顶的白色栏杆覆着露珠 | 日光逐节照亮栏杆 | 沿弧度平移',
+'防波堤伸向远海，灯塔在岩岸上静立 | 退潮露出发亮的礁石 | 升高并拉远，停在全景'].join('\n')}
+};
+const fmt=n=>String(n).padStart(2,'0');
+function tc(s){return fmt(Math.floor(s/60))+':'+fmt(s%60)}
+function build(raw,seconds){
+ if(typeof raw!=='string'||raw.length>100000) throw Error('请将分镜控制在 10 万字以内。');
+ const rows=raw.split(/\r\n?|\n/).map((row,i)=>({n:i+1,v:row.trim()})).filter(r=>r.v);
+ const count=rows.length;
+ if(!count)throw Error('先写一行分镜，或载入示例。');
+ if(count>90)throw Error('最多排 90 镜，更长的脚本请分章节处理。');
+ const lo=count*2,hi=Math.min(180,count*5);
+ if(!Number.isInteger(seconds)||seconds<lo||seconds>hi)throw Error(count+' 镜的总时长应为 '+lo+' 至 '+hi+' 秒的整数。');
+ let at=0;
+ return rows.map(({n,v},i)=>{
+  const fields=v.split(/[|｜]/).map(s=>s.trim());let seed='';
+  if(fields.length===4){let m=fields.pop().match(/^seed\s*=\s*([0-9]{1,10})$/i);if(!m||Number(m[1])>2147483647)throw Error('第 '+n+' 行的种子应为 seed=0 至 seed=2147483647。');seed=String(Number(m[1]))}
+  if(fields.length!==3||fields.some(s=>!s)||/^seed\s*=/i.test(fields[2]))throw Error('第 '+n+' 行需要完整的「画面 | 动作 | 运镜」。');
+  const len=Math.floor(seconds/count)+(i<seconds%count?1:0),start=at;at+=len;
+  return {number:i+1,row:n,shot:fields[0],action:fields[1],camera:fields[2],seed,start,len,end:at,frames:len*24,line:fields.join(' | ')+(seed?' | seed='+seed:'')};
+ });
+}
+function readPlan(d){
+ if(!d||typeof d!=='object')throw Error('文件内容无法识别。');
+ if(d.format==='shotdesk-1'&&typeof d.title==='string'&&typeof d.script==='string'&&Number.isInteger(d.seconds))return {title:d.title.slice(0,56),script:d.script,seconds:d.seconds};
+ if(!Array.isArray(d.nodes))throw Error('请选择试排台草稿或手写分镜工作流。');
+ const ins=d.nodes.filter(x=>x?.type==='T2MovieInput'),ps=d.nodes.filter(x=>x?.type==='T2MoviePlanner');
+ if(ins.length!==1||ps.length!==1)throw Error('仅支持一组 T2MovieInput 和 T2MoviePlanner 的手写分镜。');
+ if([ins[0],ps[0]].some(n=>n.widgets_values_named||n.properties?.widgets_values_named))throw Error('该工作流有额外的命名参数，请直接复制手写分镜文字。');
+ const w=ins[0].widgets_values,m=ps[0].widgets_values;
+ if(!Array.isArray(m)||!String(m[0]).includes('手写分镜'))throw Error('这个工作流没有选择手写分镜模式。');
+ if(!Array.isArray(w)||typeof w[2]!=='string'||!Number.isInteger(w[1]))throw Error('节点参数格式不同，请直接复制分镜文本。');
+ return {title:'导入的分镜',seconds:w[1],script:w[2]};
+}
+function compare(now,baseline){return now.map((n,i)=>!baseline[i]?'新增':n.line!==baseline[i].line?(n.len!==baseline[i].len?'文字和时长':'文字改动'):n.len!==baseline[i].len?'时长改动':n.start!==baseline[i].start?'时间移动':'')}
+function csvText(plan){
+ const cell=v=>{let s=String(v); if(/^[\s\uFEFF]*[=+@\-＝＋＠－]/u.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+ return '\uFEFF'+[['镜号','起始秒','结束秒（不含）','时长秒','起始帧（从0）','结束帧（含）','帧数','画面','动作','运镜','单镜种子'],...plan.map(n=>[n.number,n.start,n.end,n.len,n.start*24,n.end*24-1,n.frames,n.shot,n.action,n.camera,n.seed])].map(row=>row.map(cell).join(',')).join('\r\n');
+}
+// UI
+const $=id=>document.getElementById(id);
+function make(type,cls,text){const e=document.createElement(type);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+let plan=[],reference=[],only=false,chosen=-1,dirty=false,timer;
+function toast(s){$('toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',3400)}
+function render(){
+ $('name').textContent=$('title').value.trim()||'未命名项目'; const duration=Number($('secs').value);let msg='';
+ try{plan=build($('lines').value,duration)}catch(e){msg=e.message;plan=[]}
+ const good=!!plan.length; $('strip').replaceChildren(); $('plan').replaceChildren();
+ for(const id of ['csv','txt','copy','baseline','filter'])$(id).disabled=!good;
+ $('summary').textContent=good?plan.length+' 个镜头　·　24 帧 / 秒':'等待有效分镜';
+ $('time').textContent=good?tc(duration):'--:--'; $('frames').textContent=good?(duration*24).toLocaleString('zh-CN')+' 帧':'未排定';$('range').textContent=good?'00:00  —  '+tc(duration):'';
+ $('advice').className=good?'box':'box problem';
+ $('advice').textContent=msg||('每镜 '+(duration%plan.length? Math.floor(duration/plan.length)+' 至 '+Math.ceil(duration/plan.length):duration/plan.length)+' 秒。'+(duration%plan.length?'前 '+duration%plan.length+' 镜各多分 1 秒。':'时长均分。')+'末镜结束于 '+tc(duration)+'。');
+ $('filter').textContent=only?'查看全部':'只看改动'; $('filter').setAttribute('aria-pressed',String(only));
+ if(!good){$('diff').textContent='修正左侧内容后再导出。';return}
+ const diff=compare(plan,reference),num=diff.filter(Boolean).length,del=Math.max(0,reference.length-plan.length);
+ $('diff').textContent=(num||del)?'相较对照有 '+num+' 镜变化'+(del?'，镜头总数减少 '+del:'')+'。按镜号比较文本和时间。':'分镜和对照一致。编辑任意一行即可查看差异。';
+ plan.forEach((s,i)=>{
+   const active=(i===chosen?' on':'')+(diff[i]?' changed':'');
+   const b=make('button','segment'+active);b.style.flexGrow=String(s.len);b.title=s.shot;b.setAttribute('aria-label','定位第 '+s.number+' 镜，'+s.len+' 秒'); b.append(make('b','mono',fmt(i+1)),make('em','',s.len+'s'));$('strip').append(b);
+   b.onclick=()=>{only=false;chosen=i;render();$('card'+i).scrollIntoView({block:'nearest'});$('card'+i).focus({preventScroll:true})};
+   if(only&&!diff[i])return; const a=make('article',active);a.id='card'+i;a.tabIndex=-1;
+   const head=make('div','row scene-top'), meta=make('div','meta');const select=make('button','link shot mono',fmt(i+1)+'　'+tc(s.start)+'–'+tc(s.end));select.title='定位到编辑框第 '+s.row+' 行';
+   select.onclick=()=>{const lines=$('lines').value.split('\n'),pos=lines.slice(0,s.row-1).reduce((v,x)=>v+x.length+1,0);$('lines').focus();$('lines').setSelectionRange(pos,pos+lines[s.row-1].length);$('lines').scrollTop=Math.max(0,($('lines').scrollHeight/lines.length)*(s.row-1)-48)};
+   meta.append(select);if(diff[i])meta.append(make('span','flag',diff[i]));head.append(meta,make('div','',s.len+' 秒 · '+s.frames+' 帧'));
+   a.append(head,make('p','scene-title',s.shot),make('p','move',s.action+'　/　'+s.camera+(s.seed?'　·　种子 '+s.seed:'')));$('plan').append(a);
+ });
+ if(only&&!num)$('plan').append(make('p','box',del?'对照尾部多出 '+del+' 个镜号。':'尚无改动。点「查看全部」返回。'));
+}
+function setProject(p,reset=true){$('title').value=p.title;$('secs').value=p.seconds;$('lines').value=p.script;chosen=-1;only=false;dirty=false;if(reset){try{reference=build(p.script,p.seconds)}catch{reference=[]}}render()}
+function saveAs(data,type,ext){const blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.download='分镜-'+($('title').value.trim().replace(/[<>:"/\\|?*\u0000-\u001f]/g,'_')||'未命名')+ext;a.href=url;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
+const current=()=>plan.map(n=>n.line).join('\n');
+['secs','lines','title'].forEach(id=>$(id).oninput=()=>{dirty=true;chosen=-1;render()});
+$('filter').onclick=()=>{only=!only;render()};$('baseline').onclick=()=>{reference=plan;only=false;render();toast('已将当前镜头记为本次对照')};
+$('save').onclick=()=>{saveAs(JSON.stringify({format:'shotdesk-1',title:$('title').value,script:$('lines').value,seconds:Number($('secs').value)},null,2),'application/json','.json');toast('请确认草稿已下载')};
+$('txt').onclick=()=>saveAs(current(),'text/plain;charset=utf-8','.txt');
+$('csv').onclick=()=>saveAs(csvText(plan),'text/csv;charset=utf-8','.csv');
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(current());toast('已复制 '+plan.length+' 镜，粘贴到手写分镜栏即可')}catch{const el=$('lines');el.focus();el.select();toast('浏览器限制了复制，请复制已选文字或导出 TXT')}};
+const replaceOK=()=>!dirty||confirm('将替换编辑区。若还需原内容，请先取消并保存草稿。是否继续？');
+for(const which of ['mini','full'])$(which).onclick=()=>{if(replaceOK())setProject(samples[which])};
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>3*1024*1024)throw Error('请选择不超过 3 MB 的分镜文件。');const txt=(await f.text()).replace(/^\uFEFF/,'');let p;
+ if(/\.txt$/i.test(f.name)){let n=txt.split(/\r\n?|\n/).filter(x=>x.trim()).length;p={title:f.name.replace(/\.txt$/i,'').slice(0,56),seconds:Math.min(180,n*4),script:txt}}
+ else if(/\.json$/i.test(f.name)){let obj;try{obj=JSON.parse(txt)}catch{throw Error('JSON 格式无效，请检查文件。')}p=readPlan(obj)}else throw Error('请选择 .txt 或 .json 文件。');
+ if(p.script.length>100000)throw Error('分镜文字过长，请分成多个章节。');if(replaceOK()){setProject(p);toast(/\.txt$/i.test(f.name)?'已载入纯文本，请核对总秒数。':'已载入分镜和时长，其他参数请在工作流核对。')}
+ }catch(err){toast(err.message)}};
+setProject(samples.mini)
+</script></body></html>
