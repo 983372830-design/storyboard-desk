@@ -1,6 +1,6 @@
 # 分镜试排台 · Storyboard Desk
 
-**[打开免费试排台](https://983372830-design.github.io/storyboard-desk/)**　·　[下载离线单文件](https://github.com/983372830-design/storyboard-desk/releases/download/v1.0.0/Storyboard-Desk-Free-1.0.html)　·　[版本对照](#版本对照)
+**[打开免费试排台](https://983372830-design.github.io/storyboard-desk/)**　·　[下载离线单文件](https://github.com/983372830-design/storyboard-desk/releases/download/v1.0.0/Storyboard-Desk-Free-1.0.html)　·　[看 30 秒短片改稿示例](https://storyboard-desk.feicheng344.chatgpt.site/)　·　[版本对照](#版本对照)
 
 [![调成 11 秒后，3 镜为 4 秒、4 秒、3 秒，共 264 帧](docs/preview.png)](https://983372830-design.github.io/storyboard-desk/)
 
@@ -36,7 +36,7 @@
 
 ## 版本对照
 
-下面这个场景适合判断自己是否需要更细的工具。拍一条 30 秒茶具短片时，第 3 镜从固定微距换成了沿水流下摇，第 6 镜只改了一句字幕。拍摄组要核对的是第 3 镜，剪辑师则需要一份新的字幕时间轴。
+[点开《雨后青瓷》互动案例](https://storyboard-desk.feicheng344.chatgpt.site/#try)，试试在同一条 30 秒茶具短片中切换两处修改。第 3 镜从固定微距换成了沿水流下摇，第 6 镜只改了一句字幕。拍摄组要核对的是第 3 镜，剪辑师则需要一份新的字幕时间轴。[查看实际导出的 8 镜审阅页](https://storyboard-desk.feicheng344.chatgpt.site/tea-review.html)。
 
 | 想做的事 | 免费版（本仓库） | 专业版 1.0 |
 | --- | --- | --- |
